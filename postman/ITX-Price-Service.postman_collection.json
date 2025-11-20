@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "ITX Price Service API",
+    "description": "Collection for ITX Price Service API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Test 1 - Price at 2020-06-14 10:00",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T10:00:00&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-14T10:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request at 10:00 on 2020-06-14 for product 35455 and brand ZARA.\nExpected: Price list 1 with price 35.50 EUR"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 2 - Price at 2020-06-14 16:00",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T16:00:00&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-14T16:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request at 16:00 on 2020-06-14 for product 35455 and brand ZARA.\nExpected: Price list 2 with price 25.45 EUR (higher priority)"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 3 - Price at 2020-06-14 21:00",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T21:00:00&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-14T21:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request at 21:00 on 2020-06-14 for product 35455 and brand ZARA.\nExpected: Price list 1 with price 35.50 EUR"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 4 - Price at 2020-06-15 10:00",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-15T10:00:00&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-15T10:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request at 10:00 on 2020-06-15 for product 35455 and brand ZARA.\nExpected: Price list 3 with price 30.50 EUR"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 5 - Price at 2020-06-16 21:00",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-16T21:00:00&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-16T21:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request at 21:00 on 2020-06-16 for product 35455 and brand ZARA.\nExpected: Price list 4 with price 38.95 EUR"
+      },
+      "response": []
+    },
+    {
+      "name": "Error Test - Product Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T10:00:00&productId=99999&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-14T10:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "99999",
+              "description": "Non-existent product"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request for a non-existent product.\nExpected: 404 Not Found"
+      },
+      "response": []
+    },
+    {
+      "name": "Error Test - Missing Parameters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T10:00:00&productId=35455",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "2020-06-14T10:00:00",
+              "description": "Date and time of price application"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            }
+          ]
+        },
+        "description": "Request with missing brandId parameter.\nExpected: 400 Bad Request"
+      },
+      "response": []
+    },
+    {
+      "name": "Error Test - Invalid Date Format",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prices?applicationDate=invalid-date&productId=35455&brandId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "prices"],
+          "query": [
+            {
+              "key": "applicationDate",
+              "value": "invalid-date",
+              "description": "Invalid date format"
+            },
+            {
+              "key": "productId",
+              "value": "35455",
+              "description": "Product identifier"
+            },
+            {
+              "key": "brandId",
+              "value": "1",
+              "description": "Brand identifier (1 = ZARA)"
+            }
+          ]
+        },
+        "description": "Request with invalid date format.\nExpected: 400 Bad Request"
+      },
+      "response": []
+    }
+  ]
+}
